@@ -1,0 +1,11 @@
+name: 调研报告生成
+steps:
+  - agent: researcher
+    action: search
+    input: "{task}"
+  - agent: analyst
+    action: analyze
+    input: "{prev_output}"
+  - agent: writer
+    action: write_report
+    input: "基于以下分析撰写报告:\n{prev_output}"

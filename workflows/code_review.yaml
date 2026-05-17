@@ -1,0 +1,12 @@
+name: 自动代码审查
+steps:
+  - agent: coder
+    action: generate_code
+    input: "{task}"
+  - agent: reviewer
+    action: review_code
+    input: "{prev_output}"
+  - agent: coder
+    action: fix_code
+    input: "{prev_output}"
+    condition: "has_issues"
